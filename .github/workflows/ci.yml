@@ -28,3 +28,10 @@ jobs:
           test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils pwd)" = "$PWD"
           target/x86_64-unknown-linux-gnu/release/vibe-coreutils ls . | grep -qx Cargo.toml
           test "$(printf 'cat works\n' | target/x86_64-unknown-linux-gnu/release/vibe-coreutils cat)" = "cat works"
+          work=$(mktemp -d)
+          target/x86_64-unknown-linux-gnu/release/vibe-coreutils mkdir "$work/child"
+          test -d "$work/child"
+          printf 'remove me\n' > "$work/file"
+          target/x86_64-unknown-linux-gnu/release/vibe-coreutils rm "$work/file"
+          test ! -e "$work/file"
+          rmdir "$work/child" "$work"
