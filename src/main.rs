@@ -21,9 +21,9 @@ fn main(mut args: Args<'_>, _env: Env<'_>) -> i32 {
         b"false" => 1,
         b"uname" => uname(args),
         b"whoami" => whoami(),
-        b"neofetch" => neofetch(),
+        b"vibefetch" => vibefetch(),
         _ => {
-            eprintln!("usage: vibe-coreutils <echo|true|false|uname|whoami|neofetch> [arguments]");
+            eprintln!("usage: vibe-coreutils <echo|true|false|uname|whoami|vibefetch> [arguments]");
             2
         }
     }
@@ -64,7 +64,7 @@ fn whoami() -> i32 {
     0
 }
 
-fn neofetch() -> i32 {
+fn vibefetch() -> i32 {
     vibe_rt::println!("\x1b[36m       /\\\x1b[0m    \x1b[1mvibeOS\x1b[0m");
     vibe_rt::println!("\x1b[36m      /  \\\x1b[0m   OS: vibeOS");
     vibe_rt::println!("\x1b[36m     / /\\ \\\x1b[0m  Kernel: Linux 7.1.5");
