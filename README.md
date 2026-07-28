@@ -3,7 +3,7 @@
 Small, statically linked, libc-free Unix utilities for vibeOS.
 
 The multicall binary provides `echo`, `true`, `false`, `uname`, `whoami`, and
-the `vibefetch` system summary.
+the `vibefetch` system summary, plus `pwd`, `cat`, and `ls`.
 
 ```sh
 cargo build --release

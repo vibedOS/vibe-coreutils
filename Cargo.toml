@@ -8,7 +8,7 @@ description = "Small Unix utilities for vibeOS"
 repository = "https://github.com/vibedOS/vibe-coreutils"
 
 [dependencies]
-vibe-rt = { git = "https://github.com/vibedOS/vibe-rt", rev = "8b29a3d556fb68980f88b56460c9a48672abb29c" }
+vibe-rt = { git = "https://github.com/vibedOS/vibe-rt", rev = "b8268de73d5b70a098e7e0eac602195786817500" }
 
 [profile.dev]
 panic = "abort"
