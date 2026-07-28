@@ -6,8 +6,8 @@
 use core::ffi::CStr;
 use core::panic::PanicInfo;
 use vibe_rt::{
-    Args, Env, Errno, Result, close, current_dir, entry, eprintln, getpid, getuid, open_directory,
-    open_read, read, read_directory, write_all,
+    Args, Env, Errno, Result, close, create_directory, current_dir, entry, eprintln, getpid,
+    getuid, open_directory, open_read, read, read_directory, remove_file, write_all,
 };
 
 entry!(main);
@@ -29,9 +29,11 @@ fn main(mut args: Args<'_>, _env: Env<'_>) -> i32 {
         b"pwd" => pwd(args),
         b"cat" => cat(args),
         b"ls" => ls(args),
+        b"mkdir" => mkdir(args),
+        b"rm" => rm(args),
         _ => {
             eprintln!(
-                "usage: vibe-coreutils <echo|true|false|uname|whoami|vibefetch|pwd|cat|ls> [arguments]"
+                "usage: vibe-coreutils <echo|true|false|uname|whoami|vibefetch|pwd|cat|ls|mkdir|rm> [arguments]"
             );
             2
         }
@@ -228,6 +230,37 @@ fn argument_path<'a>(value: &[u8], storage: &'a mut [u8]) -> Option<&'a CStr> {
     storage[..value.len()].copy_from_slice(value);
     storage[value.len()] = 0;
     CStr::from_bytes_with_nul(&storage[..=value.len()]).ok()
+}
+
+fn mkdir(args: Args<'_>) -> i32 {
+    mutate_paths(args, "mkdir", create_directory)
+}
+
+fn rm(args: Args<'_>) -> i32 {
+    mutate_paths(args, "rm", remove_file)
+}
+
+fn mutate_paths(args: Args<'_>, command: &str, action: fn(&CStr) -> Result<()>) -> i32 {
+    let mut found = false;
+    let mut status = 0;
+    let mut storage = [0_u8; 4096];
+    for argument in args {
+        found = true;
+        let Some(path) = argument_path(argument, &mut storage) else {
+            eprintln!("{command}: path too long");
+            status = 1;
+            continue;
+        };
+        if let Err(error) = action(path) {
+            eprintln!("{command}: errno {}", error.0);
+            status = 1;
+        }
+    }
+    if !found {
+        eprintln!("usage: {command} PATH...");
+        return 2;
+    }
+    status
 }
 
 #[panic_handler]
