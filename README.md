@@ -2,7 +2,8 @@
 
 Small, statically linked, libc-free Unix utilities for vibeOS.
 
-The first multicall binary provides `echo`, `true`, and `false`.
+The multicall binary provides `echo`, `true`, `false`, `uname`, `whoami`, and
+a small `neofetch`-style system summary.
 
 ```sh
 cargo build --release

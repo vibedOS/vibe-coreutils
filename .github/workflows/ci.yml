@@ -22,3 +22,6 @@ jobs:
           test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils echo coreutils works)" = "coreutils works"
           target/x86_64-unknown-linux-gnu/release/vibe-coreutils true
           ! target/x86_64-unknown-linux-gnu/release/vibe-coreutils false
+          test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils uname)" = "Linux"
+          test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils whoami)" = "$(id -u)"
+          target/x86_64-unknown-linux-gnu/release/vibe-coreutils neofetch | grep -q vibeOS
