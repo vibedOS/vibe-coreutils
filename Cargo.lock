@@ -12,4 +12,4 @@ dependencies = [
 [[package]]
 name = "vibe-rt"
 version = "0.1.0"
-source = "git+https://github.com/vibedOS/vibe-rt?rev=8b29a3d556fb68980f88b56460c9a48672abb29c#8b29a3d556fb68980f88b56460c9a48672abb29c"
+source = "git+https://github.com/vibedOS/vibe-rt?rev=b8268de73d5b70a098e7e0eac602195786817500#b8268de73d5b70a098e7e0eac602195786817500"

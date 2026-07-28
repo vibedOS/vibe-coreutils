@@ -25,3 +25,6 @@ jobs:
           test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils uname)" = "Linux"
           test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils whoami)" = "$(id -u)"
           target/x86_64-unknown-linux-gnu/release/vibe-coreutils vibefetch | grep -q vibeOS
+          test "$(target/x86_64-unknown-linux-gnu/release/vibe-coreutils pwd)" = "$PWD"
+          target/x86_64-unknown-linux-gnu/release/vibe-coreutils ls . | grep -qx Cargo.toml
+          test "$(printf 'cat works\n' | target/x86_64-unknown-linux-gnu/release/vibe-coreutils cat)" = "cat works"
